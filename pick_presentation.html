@@ -1,0 +1,283 @@
+<!-- 
+    pick_presentation.html - A user-friendly 
+    interface for selecting markdown presentations - Samuel (ThatOneSchmu)
+
+    This file provides a clean and modern UI for 
+    users to input the path to their markdown presentation. It includes:
+    - An input field for the presentation path
+    - A submit button to start the presentation
+    - A status message area for feedback
+    - A section displaying recently used presentation paths for quick access
+
+    The design focuses on simplicity and usability, with 
+    a dark theme and clear typography. The recent paths are 
+    stored in localStorage, allowing users to easily access 
+    their most frequently used presentations.
+
+    Functionality is implemented in the embedded JavaScript, 
+    which handles form submission, communicates with the server, 
+    and manages the recent paths list.
+-->
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Markdown Live Presenter</title>
+        <style>
+            body { 
+                font-family: 'Segoe UI', sans-serif; 
+                display: flex; 
+                justify-content: center; 
+                align-items: center; 
+                height: 100vh; 
+                margin: 0; 
+                background: #121212; 
+                color: #e0e0e0; 
+            }
+            .container { 
+                text-align: center; 
+                padding: 60px; 
+                border-radius: 24px; 
+                width: 500px;
+                background: #1e1e1e;
+                box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            }
+            h2 { 
+                margin: 0 0 10px 0; 
+                color: #ffffff; 
+            }
+            p { 
+                color: #888888; 
+                margin-bottom: 25px; 
+            }
+            input { 
+                width: 100%; 
+                padding: 15px; 
+                margin-top: 10px; 
+                border-radius: 8px; 
+                border: 1px solid #444444; 
+                background: #121212; 
+                color: #ffffff; 
+                text-align: center;
+                font-size: 14px;
+                box-sizing: border-box;
+            }
+            input:focus {
+                outline: none;
+                border-color: #8b5cf6;
+            }
+            button {
+                width: 100%; 
+                padding: 15px; 
+                margin-top: 15px;
+                border-radius: 8px; 
+                border: none;
+                background: #8b5cf6; 
+                color: #ffffff;
+                font-size: 16px; 
+                font-weight: 600;
+                cursor: pointer;
+                transition: 0.5s;
+            }
+            button:hover {
+                background: #7c4dff;
+            }
+            #status { 
+                margin-top: 20px; 
+                font-weight: bold; 
+                min-height: 20px; 
+            }
+            .error { 
+                color: #ff5252; 
+            }
+            .success { 
+                color: #4caf50; 
+            }
+            
+            /* Recent paths section */
+            .recent-section {
+                margin-top: 30px;
+                text-align: left;
+                border-top: 1px solid #333333;
+                padding-top: 20px;
+            }
+            .recent-section h3 {
+                font-size: 14px;
+                color: #888888;
+                margin: 0 0 15px 0;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+            .recent-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+            .recent-list li {
+                padding: 10px 12px;
+                margin-bottom: 8px;
+                background: #252525;
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 13px;
+                color: #ccc;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                transition: 0.5s, color 0.5s;
+            }
+            .recent-list li:hover {
+                background: #333333;
+                color: #ffffff;
+            }
+            .recent-list li .path-name {
+                color: #8b5cf6;
+                font-weight: 600;
+            }
+            .no-recent {
+                color: #555555;
+                font-size: 13px;
+                font-style: italic;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2> Markdown Live Presenter</h2>
+            <p>Enter the full path to your markdown file</p>
+            
+            <input autocomplete="off" type="text" id="path-input" placeholder="/full/path/to/your/presentation.md" autofocus>
+            <button id="submit-btn">Start Presentation</button>
+            <div id="status"></div>
+            
+            <div class="recent-section">
+                <h3>Recent Presentations</h3>
+                <ul class="recent-list" id="recent-list">
+                    <li class="no-recent">No recent presentations</li>
+                </ul>
+            </div>
+        </div>
+
+        <script>
+            const input = document.getElementById('path-input');
+            const submitBtn = document.getElementById('submit-btn');
+            const status = document.getElementById('status');
+            const recentList = document.getElementById('recent-list');
+            
+            const STORAGE_KEY = 'revealjs_recent_paths';
+            const MAX_RECENT = 5;
+
+            // Load recent paths from localStorage
+            function loadRecentPaths() 
+            {
+                try 
+                {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    return stored ? JSON.parse(stored) : [];
+                } 
+                catch 
+                {
+                    return []; // if none found, return empty array
+                }
+            }
+
+            // Save path to recent list
+            function saveToRecent(path) 
+            {
+                let recent = loadRecentPaths();
+                // Remove if already exists
+                recent = recent.filter(p => p !== path);
+                // Add to front
+                recent.unshift(path);
+                // Keep only last 5
+                recent = recent.slice(0, MAX_RECENT);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(recent));
+                renderRecentList();
+            }
+
+            // Render the recent paths list
+            function renderRecentList() 
+            {
+                const recent = loadRecentPaths();
+                
+                if (recent.length === 0) 
+                {
+                    return; // stays with "No recent presentations" message
+                }
+                
+                recentList.innerHTML = recent.map(path => 
+                    {
+                        const fileName = path.split('/').pop();
+                        const dirPath = path.substring(0, path.lastIndexOf('/'));
+
+                        return `<li data-path="${path.replace(/"/g, '&quot;')}">
+                            <span class="path-name">${fileName}</span>
+                            <span style="color: #666666;"> — ${dirPath}</span>
+                        </li>`;
+                    }).join('');
+                
+                // Add click handlers
+                recentList.querySelectorAll('li[data-path]').forEach(li => 
+                {
+                    li.addEventListener('click', () => 
+                    {
+                        const path = li.dataset.path;
+                        input.value = path;
+                        submitPath(path);
+                    });
+                });
+            }
+
+            // Handle the Path Submission
+            async function submitPath(path) 
+            {
+                const cleanPath = path.replace(/['"]/g, '').trim();
+                if (!cleanPath) 
+                {
+                    status.className = 'error';
+                    status.innerText = 'Please enter a path';
+                    return;
+                }
+                
+                status.className = '';
+                status.innerText = "Loading...";
+
+                try 
+                {
+                    const response = await fetch(`/watch?path=${encodeURIComponent(cleanPath)}`);
+                    if (response.ok) 
+                    {
+                        saveToRecent(cleanPath);
+                        status.className = 'success';
+                        status.innerText = "Starting presentation...";
+                        window.location.href = "/view";
+                    } 
+                    else 
+                    {
+                        status.className = 'error';
+                        status.innerText = "File not found. Please check the path.";
+                    }
+                } 
+                catch (err) 
+                {
+                    status.className = 'error';
+                    status.innerText = "Server error.";
+                }
+            }
+
+            // Event listeners
+            submitBtn.addEventListener('click', () => submitPath(input.value));
+            
+            input.addEventListener('keypress', (e) => 
+            {
+                if (e.key === 'Enter') 
+                {
+                    submitPath(input.value);
+                }
+            });
+
+            // Initialize
+            renderRecentList();
+        </script>
+    </body>
+</html>

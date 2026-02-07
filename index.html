@@ -1,0 +1,89 @@
+<!--
+	Reveal JS Server - Samuel (ThatOneSchmu)
+	A custom design for Reveal.js presentations with dynamic icons, a sidebar, and an image lightbox.
+
+	index.html - Main HTML file for the presentation
+
+	The file includes:
+	- Basic HTML structure with meta tags for responsiveness
+	- Links to Reveal.js CSS and custom styles
+	- Font Awesome for icons and Google Fonts for typography
+	- A sidebar that will be populated dynamically based on the configuration
+
+	Design and functionality are implemented in separate CSS and JS files:
+	- server_design.css: Contains styles for the sidebar, icons, and overall layout
+	- config.js: Contains the configuration for which icons to show on which slides
+	- server_functionality.js: Contains the logic to update icons and handle the sidebar based on the current slide
+-->
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+		<title>Reveal JS Server - ThatOneSchmu</title>
+
+		<link rel="stylesheet" href="dist/reveal.css">
+		<link rel="stylesheet" href="server_design.css">
+
+		<!-- Theme used for syntax highlighted code -->
+		<link rel="stylesheet" href="plugin/highlight/monokai.css">
+
+		<!-- Font Awesome for icons -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+		<!-- Google Fonts (Used Zalando Sans) -->
+		<link href="https://fonts.googleapis.com/css2?family=Zalando+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+		
+	</head>
+	<body>
+		<!-- Sidebar with dynamic icons (generated from config) -->
+		<div class="sidebar" id="sidebar"></div>
+
+		<!-- Curved corner design -->
+		<div class="corner-curve"></div>
+
+		<!-- Main icon - changes based on slide -->
+		<div class="main-icon">
+			<i class="fa-solid fa-rocket"></i>
+		</div>
+
+		<!-- Image Lightbox -->
+		<div class="image-lightbox" id="imageLightbox">
+			<span class="close-btn">&times;</span>
+			<img src="" alt="Enlarged image">
+		</div>
+
+		<!-- Reveal.js presentation -->
+		<div class="reveal">
+            <div class="slides">
+                <section data-markdown="/markdown"
+                         data-separator="^\n---\n$" 
+                         data-separator-vertical="^\n--\n$">
+                </section>
+        </div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/math/math.js"></script>
+    
+    <!-- External icon configuration -->
+    <script src="config.js"></script>
+    
+	<!-- Main functionality script to handle dynamic icons and sidebar -->
+    <script src="server_functionality.js"></script>
+
+	<!-- Auto-Reload Code -->
+    <script>
+        const socket = new WebSocket('ws://' + window.location.host + '/ws');
+        socket.onmessage = (e) => 
+		{ 
+			if (e.data === 'reload') 
+				window.location.reload(); 
+		};
+    </script>
+</body>

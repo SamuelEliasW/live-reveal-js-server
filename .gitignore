@@ -1,0 +1,12 @@
+# Python specifics
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Reveal.js / Build artifacts
+.sass-cache/
+.grunt/
+node_modules/

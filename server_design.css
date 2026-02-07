@@ -1,0 +1,445 @@
+/* Presentation design - Samuel (ThatOneSchmu)
+2025-01-06
+
+Here all the styling for the presentation itself is defined. This includes the main color scheme, typography, layout adjustments for reveal.js, and custom styles for elements like tables, code blocks, and images.
+*/
+
+:root 
+{
+    --primary-color: #547792;
+    --sidebar-bg: #FAB95B;
+    --sidebar-width: 90px;
+    --icon-color: #a5adb7;
+    --icon-active: #1A3263;
+    --main-icon-bg: #FAB95B;
+    
+    /* Text colors */
+    --text-color: #ffffff;
+    --heading-color: #ffffff;
+    --link-color: #42affa;
+    --link-hover-color: #8dcffc;
+    --selection-bg: #bee4fd;
+    --selection-color: #000000;
+
+    --r-main-font-size: 24px;
+}
+
+.reveal 
+{
+    font-family: 'Zalando Sans', Helvetica, sans-serif;
+    font-weight: 400;
+    color: var(--text-color);
+}
+
+.reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 
+{
+    font-family: 'Zalando Sans', Helvetica, sans-serif;
+    color: var(--heading-color);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: normal;
+    margin: 0 0 20px 0;
+}
+
+.reveal h1 { font-size: 2.5em; }
+.reveal h2 { font-size: 1.6em; }
+.reveal h3 { font-size: 1.3em; }
+
+.reveal a 
+{
+    color: var(--link-color);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.reveal a:hover 
+{
+    color: var(--link-hover-color);
+    text-shadow: none;
+}
+
+.reveal ::selection 
+{
+    background: var(--selection-bg);
+    color: var(--selection-color);
+}
+
+.reveal strong, .reveal b 
+{
+    font-weight: 700;
+}
+
+.reveal em, .reveal i 
+{
+    font-style: italic;
+}
+
+body 
+{
+    margin: 0;
+    overflow: hidden;
+    background: var(--primary-color);
+}
+
+/* The viewport element is the one reveal.js samples for PDF page backgrounds */
+body.reveal-viewport 
+{
+    background: var(--primary-color);
+}
+
+/* PDF/Print mode*/
+html.print-pdf .reveal .slides section 
+{
+    margin-left: var(--sidebar-width);
+
+    /* Width needs '!important' as to overwrite default configuration */
+    width: calc(100% - var(--sidebar-width)) !important;
+}
+
+
+/* Hide curve inside pdf, as it cant be rendered properly */
+html.print-pdf .corner-curve,
+html.print-pdf .corner-curve::after 
+{
+    display: none;
+}
+
+/* Left Sidebar */
+.sidebar 
+{
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--sidebar-bg);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 140px;
+    gap: 30px;
+}
+
+.sidebar-icon 
+{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--icon-color);
+    font-size: 27px;
+    cursor: pointer;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.sidebar-icon:hover 
+{
+    color: var(--icon-active);
+    transform: scale(1.1);
+}
+
+.sidebar-icon.active 
+{
+    color: var(--icon-active);
+}
+
+/* Top corner curve */
+.corner-curve 
+{
+    position: fixed;
+    left: var(--sidebar-width);
+    top: 0;
+    width: 100px;
+    height: 120px;
+    background: var(--sidebar-bg);
+    z-index: 99;
+}
+
+.corner-curve::after 
+{
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-color);
+    border-top-left-radius: 100px;
+}
+
+/* Override reveal background */
+.reveal 
+{
+    background: var(--primary-color);
+}
+
+/* Main icon in corner */
+.main-icon 
+{
+    position: fixed;
+    left: calc(var(--sidebar-width) - 25px);
+    top: 35px;
+    width: 70px;
+    height: 70px;
+    background: var(--main-icon-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 101;
+    box-shadow: 0 4px 20px rgba(109, 40, 217, 0.25);
+    transition: transform 0.3s;
+}
+
+.main-icon i 
+{
+    font-size: 40px;
+    color: var(--primary-color);
+    transition: all 0.3s;
+}
+
+/* Adjust reveal.js container */
+.reveal 
+{
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+}
+
+.reveal .slides 
+{
+    text-align: left;
+    padding-left: 60px;
+}
+
+/* Reduce default text size */
+.reveal 
+{
+    font-size: 36px;
+}
+
+.reveal p, .reveal li 
+{
+    font-size: 0.85em;
+    line-height: 1.5;
+}
+
+/* Slide styling */
+.reveal h1, .reveal h2, .reveal h3 
+{
+    text-align: left;
+    text-transform: none;
+    font-weight: 600;
+}
+
+.reveal h2 
+{
+    margin-bottom: 0.8em;
+    border-bottom: 3px solid rgba(255,255,255,0.2);
+    padding-bottom: 0.3em;
+    display: inline-block;
+}
+
+.reveal ul 
+{
+    display: block;
+}
+
+.reveal li 
+{
+    margin-bottom: 0.5em;
+}
+
+/* Two-column layout for slides with images */
+.reveal section:has(p img) {
+    position: relative;
+}
+
+.reveal section:has(p img) > *:not(p:has(img)){
+    max-width: 45%;
+}
+
+/* Ensure tables and code don't overlap with images */
+.reveal section:has(p img) table,
+.reveal section:has(p img) pre {
+    margin-left: 0;
+    max-width: 45%;
+    width: 45%;
+}
+
+.reveal section p:has(img) {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 45%;
+    margin: 0;
+}
+
+.reveal section p:has(img) img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* Special case: If the slide only contains an image, center it and let it scale fully*/
+.reveal section:only-child p:has(img),
+.reveal section p:only-child:has(img) {
+    position: static;   /* Remove absolute positioning */
+    transform: none;    /* Remove centering transform */
+    width: 100%;        /* Allow full width */
+    max-width: 100%;
+    text-align: center; /* Center the image horizontally */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.reveal section p:only-child:has(img) img {
+    width: 90%;        /* Let it scale naturally */
+    max-width: 90%;     /* Leave a little breathing room */
+    max-height: 85vh;   /* Use most of the vertical space */
+    object-fit: contain;
+}
+
+.reveal img {
+    max-height: 300px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Tables styling */
+.reveal table 
+{
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    font-size: 0.75em;
+}
+
+.reveal table th 
+{
+    background: rgba(255,255,255,0.2);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    letter-spacing: 0.05em;
+}
+
+.reveal table td, .reveal table th 
+{
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 20px;
+}
+
+.reveal table tr:last-child td 
+{
+    border-bottom: none;
+}
+
+.reveal table tr:hover td 
+{
+    background: rgba(255,255,255,0.05);
+}
+
+/* Code blocks */
+.reveal pre
+{
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    font-size: 0.7em;
+}
+
+/* Blockquotes */
+.reveal blockquote 
+{
+    background: rgba(255,255,255,0.1);
+    border-left: 4px solid rgba(255,255,255,0.5);
+    border-radius: 0 8px 8px 0;
+    padding: 15px 25px;
+    font-style: italic;
+}
+
+/* Custom slide backgrounds still work */
+.reveal .slide-background 
+{
+    margin-left: var(--sidebar-width);
+}
+
+/* Image Lightbox */
+.image-lightbox 
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    cursor: zoom-out;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+}
+
+.image-lightbox.active 
+{
+    opacity: 1;
+    visibility: visible;
+}
+
+.image-lightbox img 
+{
+    max-width: 95vw;
+    max-height: 95vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    transform: scale(1);
+}
+
+.image-lightbox.active img 
+{
+    transform: scale(1);
+}
+
+.image-lightbox .close-btn 
+{
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.image-lightbox .close-btn:hover 
+{
+    transform: scale(1.2);
+}
+
+/* Make images clickable */
+.reveal img 
+{
+    cursor: zoom-in;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reveal img:hover 
+{
+    transform: scale(1.02);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
