@@ -42,15 +42,7 @@ Install the required Python packages:
 pip install fastapi uvicorn watchfiles
 ```
 
-Or create a `requirements.txt` file:
-
-```txt
-fastapi>=0.100.0
-uvicorn>=0.23.0
-watchfiles>=0.20.0
-```
-
-Then install with:
+Or use the `requirements.txt` file:
 
 ```bash
 pip install -r requirements.txt
